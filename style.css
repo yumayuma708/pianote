@@ -26,12 +26,7 @@ body {
 img { max-width: 100%; display: block; }
 a { color: inherit; }
 
-/* PCでは中央の1列にする（広告から来る人はほぼスマホのため） */
-.site-header, main, .site-footer { max-width: var(--col); margin: 0 auto; }
-@media (min-width: 600px) {
-  body { background: #ECECF1; }
-  main, .site-header, .site-footer { background: var(--bg); }
-}
+/* 横幅：スマホは画面いっぱい。PCは下の「PC向け」で広げる */
 
 /* ヘッダー */
 .site-header {
@@ -134,6 +129,50 @@ a { color: inherit; }
 .sticky-btn {
   height: 48px; padding: 0 22px; border-radius: 24px; background: var(--text); color: #fff;
   display: flex; align-items: center; font-size: 15px; font-weight: 700; text-decoration: none;
+}
+
+/* ---------- タブレット：中央の1列 ---------- */
+@media (min-width: 600px) and (max-width: 959px) {
+  main, .site-footer { max-width: var(--col); margin: 0 auto; }
+  .site-header { padding: 0 max(18px, calc((100% - var(--col)) / 2 + 18px)); }
+}
+
+/* ---------- PC向け：横に広げて2列にする ---------- */
+@media (min-width: 960px) {
+  :root { --wide: 1040px; }
+  .site-header { padding: 0 max(24px, calc((100% - var(--wide)) / 2)); height: 72px; }
+  main { max-width: var(--wide); margin: 0 auto; padding: 0 24px; }
+
+  /* ファーストビュー：左に文字と登録欄、右にスマホ */
+  .hero {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 96px;
+    align-items: center; padding: 72px 0 24px;
+  }
+  .hero h1 { font-size: 52px; }
+  .hero .lead { max-width: 440px; margin: 24px 0 32px; font-size: 16px; }
+  .hero .signup { max-width: 420px; }
+  .hero-phone { padding: 0; }
+  .phone-lg { width: 300px; padding: 6.6px; border-radius: 47px; }
+  .phone-lg img { border-radius: 40.5px; }
+
+  /* アプリの中：横スクロールをやめて4列に並べる */
+  .peek { padding-top: 96px; }
+  .peek h2 { margin: 0 0 28px; font-size: 26px; }
+  .carousel { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; overflow: visible; padding: 4px 0 24px; }
+  .carousel figure { width: auto; }
+  .carousel .phone { width: 100%; }
+
+  .calm { margin: 56px auto 0; max-width: 720px; text-align: center; padding: 40px; }
+  .calm h2 { font-size: 22px; }
+  .final { margin: 24px auto 0; max-width: 720px; padding: 48px 40px; }
+  .final h2 { font-size: 26px; }
+  .final h2 br { display: none; }
+  .final .signup { max-width: 420px; margin: 0 auto; }
+  .final .signup-note { font-size: 12px; }
+  .site-footer { padding-bottom: 56px; }
+
+  /* PCではヘッダーのボタンが常に見えるので、下の固定バーは出さない */
+  .sticky-bar { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
