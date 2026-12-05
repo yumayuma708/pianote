@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ぴあノート | ピアノ好きが集まるSNS（事前登録受付中）</title>
+<meta name="description" content="練習の記録も、弾けたよろこびも。ピアノ好きさんしかいないから、気軽に投稿できるSNS「ぴあノート」。リリースのお知らせを受け取る事前登録を受付中です。">
+<meta name="theme-color" content="#F7F7F9">
+
+<!-- SNSでシェアされたときの表示（OGP） -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ぴあノート">
+<meta property="og:title" content="ぴあノート | ピアノ好きが集まるSNS">
+<meta property="og:description" content="練習の記録も、弾けたよろこびも。ピアノ好きさんしかいないから、気軽に投稿できます。事前登録受付中。">
+<meta property="og:url" content="https://yumayuma708.github.io/pianote/">
+<meta property="og:image" content="https://yumayuma708.github.io/pianote/assets/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="assets/icon/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icon/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/icon/icon-180.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a class="brand" href="./"><img src="assets/icon/favicon.svg" alt="" width="32" height="32"><span>ぴあノート</span></a>
+  <a class="header-btn" href="#signup">事前登録</a>
+</header>
+
+<main>
+  <!-- ファーストビュー -->
+  <section class="hero">
+    <h1>ピアノ好きが<br>集まるSNS</h1>
+    <p class="lead">練習の記録も、弾けたよろこびも。ピアノ好きさんしかいないから、気軽に投稿できます。</p>
+
+    <form class="signup" id="signup" novalidate>
+      <label class="visually-hidden" for="email-top">メールアドレス</label>
+      <input class="signup-input" id="email-top" name="email" type="email" inputmode="email" autocomplete="email" placeholder="メールアドレス" required>
+      <!-- ロボット対策：人には見えない欄。入力があったら送らない -->
+      <input class="hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="signup-btn" type="submit">事前登録する</button>
+      <p class="signup-msg" role="status" aria-live="polite"></p>
+      <p class="signup-note">リリースしたら、メールでお知らせします。<br>まずはiPhone版から。基本の機能は無料の予定です。<br><a href="privacy.html">プライバシーポリシー</a>に同意のうえ登録してください。</p>
+    </form>
+
+    <div class="hero-phone">
+      <div class="phone phone-lg"><img src="assets/screens/timeline.jpg" alt="ぴあノートのタイムライン画面。「電子ピアノ届いた！今日から毎日弾く！」という写真付きの投稿" width="390" height="844"></div>
+    </div>
+  </section>
+
+  <!-- アプリの中をのぞいてみる -->
+  <section class="peek">
+    <h2>アプリの中をのぞいてみる</h2>
+    <div class="carousel" tabindex="0" aria-label="アプリの画面（横にスクロールできます）">
+      <figure>
+        <div class="phone"><img src="assets/screens/note.jpg" alt="練習ノートの画面。五線譜のカレンダーに毎日の練習が音符で並ぶ" width="390" height="844" loading="lazy"></div>
+        <figcaption><b>練習が、音符で残る</b><span>毎日の練習が、五線譜のカレンダーに音符で並びます。続けるほど、楽譜が埋まっていきます。</span></figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><img src="assets/screens/shelf.jpg" alt="曲の本棚の画面。練習中・弾けるようになった・いつか弾きたい曲が背表紙で並ぶ" width="390" height="844" loading="lazy"></div>
+        <figcaption><b>曲の本棚</b><span>練習中の曲、弾けた曲、いつか弾きたい曲を、背表紙にして並べられます。</span></figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><img src="assets/screens/song.jpg" alt="曲のページ。同じ曲をいっしょに練習中の仲間が表示される" width="390" height="844" loading="lazy"></div>
+        <figcaption><b>同じ曲の仲間</b><span>いま同じ曲を練習している人が見つかります。つまずくところも、きっと同じ。</span></figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><img src="assets/screens/space.jpg" alt="スペースの画面。同じ曲の仲間と会話している" width="390" height="844" loading="lazy"></div>
+        <figcaption><b>スペースでおしゃべり</b><span>同じ曲やレベルの仲間と、気軽に話せる場所があります。</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="calm">
+    <h2>上手じゃなくて大丈夫</h2>
+    <p>はじめたばかりの人も、久しぶりに再開した人も。うまさを競う場所ではないので、毎日の小さな練習を気軽に残せます。</p>
+  </section>
+
+  <!-- 最後の登録 -->
+  <section class="final">
+    <h2>いっしょに<br>練習しませんか</h2>
+    <form class="signup" novalidate>
+      <label class="visually-hidden" for="email-bottom">メールアドレス</label>
+      <input class="signup-input" id="email-bottom" name="email" type="email" inputmode="email" autocomplete="email" placeholder="メールアドレス" required>
+      <input class="hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="signup-btn" type="submit">事前登録する</button>
+      <p class="signup-msg" role="status" aria-live="polite"></p>
+      <p class="signup-note">リリースしたら、メールでお知らせします。<br>まずはiPhone版から。基本の機能は無料の予定です。<br><a href="privacy.html">プライバシーポリシー</a>に同意のうえ登録してください。</p>
+    </form>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <a href="privacy.html">プライバシーポリシー</a>
+  <small>© 2026 ぴあノート</small>
+</footer>
+
+<!-- 画面下に固定する登録バー（最初の登録欄が見えなくなったら出す） -->
+<div class="sticky-bar" aria-hidden="true">
+  <div class="brand"><img src="assets/icon/favicon.svg" alt="" width="36" height="36"><span>ぴあノート</span></div>
+  <a class="sticky-btn" href="#signup" tabindex="-1">事前登録する</a>
+</div>
+
+<script src="main.js"></script>
+</body>
+</html>

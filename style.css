@@ -1,0 +1,142 @@
+/* ぴあノート LP（案1）
+   色はアプリと同じ「夜のノクターン」 */
+:root {
+  --bg: #F7F7F9;
+  --text: #1A1A1F;
+  --sub: #6B6B78;
+  --faint: #9A9AA8;
+  --line: #E6E6EC;
+  --card: #FFFFFF;
+  --soft: #EEEEF3;
+  --accent: #9FA6C9;
+  --ok: #3F7A5A;
+  --err: #B0484F;
+  --col: 480px; /* PCで見たときの本文の幅 */
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: 'Zen Maru Gothic', -apple-system, 'Hiragino Maru Gothic ProN', sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.6;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+
+/* PCでは中央の1列にする（広告から来る人はほぼスマホのため） */
+.site-header, main, .site-footer { max-width: var(--col); margin: 0 auto; }
+@media (min-width: 600px) {
+  body { background: #ECECF1; }
+  main, .site-header, .site-footer { background: var(--bg); }
+}
+
+/* ヘッダー */
+.site-header {
+  position: sticky; top: 0; z-index: 10;
+  height: 60px; padding: 0 18px;
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  background: rgba(247, 247, 249, .92);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-size: 18px; font-weight: 700; }
+.brand img { border-radius: 22%; }
+.header-btn {
+  height: 34px; padding: 0 16px; border-radius: 17px; border: 1px solid #D5D5DD;
+  display: flex; align-items: center; font-size: 13px; font-weight: 700; text-decoration: none;
+}
+
+/* ファーストビュー */
+.hero { padding: 40px 24px 0; }
+.hero h1 { margin: 0; font-size: clamp(32px, 9.7vw, 40px); line-height: 1.35; font-weight: 700; letter-spacing: .04em; }
+.lead { margin: 18px 0 26px; font-size: 15px; line-height: 2; color: var(--sub); }
+.hero-phone { display: flex; justify-content: center; padding-top: 44px; }
+
+/* 登録フォーム */
+.signup { display: flex; flex-direction: column; gap: 10px; scroll-margin-top: 80px; }
+.signup-input {
+  height: 52px; border-radius: 26px; border: 1px solid #DCDCE4; background: var(--card);
+  padding: 0 20px; font: inherit; font-size: 16px; /* 16px未満だとiPhoneで自動ズームされる */
+  color: var(--text); outline: none;
+}
+.signup-input::placeholder { color: var(--faint); }
+.signup-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(159, 166, 201, .25); }
+.signup-input[aria-invalid="true"] { border-color: var(--err); }
+.signup-btn {
+  height: 52px; border: 0; border-radius: 26px; background: var(--text); color: #fff;
+  font: inherit; font-size: 16px; font-weight: 700; letter-spacing: .06em; cursor: pointer;
+}
+.signup-btn:active { transform: scale(.98); }
+.signup-btn:disabled { opacity: .6; cursor: default; }
+.signup-msg { margin: 0; min-height: 0; font-size: 14px; font-weight: 700; line-height: 1.7; }
+.signup-msg:empty { display: none; }
+.signup-msg.is-ok { color: var(--ok); }
+.signup-msg.is-err { color: var(--err); }
+.signup-note { margin: 0; font-size: 12px; line-height: 1.8; color: var(--faint); }
+.signup.is-done .signup-input, .signup.is-done .signup-btn { display: none; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* スマホの枠 */
+.phone {
+  width: 200px; flex: none; padding: 4.4px; background: #1A1A1F; border-radius: 31.4px;
+  box-shadow: 0 18px 40px rgba(26, 26, 31, .18);
+}
+.phone img { width: 100%; height: auto; aspect-ratio: 390 / 844; object-fit: cover; border-radius: 27px; transform: scale(1.012); }
+.phone-lg { width: 250px; padding: 5.5px; border-radius: 39.25px; }
+.phone-lg img { border-radius: 33.75px; }
+
+/* アプリの中をのぞいてみる（横スクロール） */
+.peek { padding: 56px 0 0; }
+.peek h2, .calm h2 { margin: 0 24px 20px; font-size: 22px; font-weight: 700; }
+.carousel {
+  display: flex; gap: 16px; overflow-x: auto; padding: 4px 24px 24px;
+  scroll-snap-type: x mandatory; scroll-padding: 0 24px;
+  -webkit-overflow-scrolling: touch; scrollbar-width: none; outline: none;
+}
+.carousel::-webkit-scrollbar { display: none; }
+.carousel figure { margin: 0; width: 200px; flex: none; scroll-snap-align: start; display: flex; flex-direction: column; gap: 12px; }
+.carousel figcaption { display: flex; flex-direction: column; gap: 4px; }
+.carousel figcaption b { font-size: 15px; }
+.carousel figcaption span { font-size: 13px; line-height: 1.8; color: var(--sub); }
+
+/* 安心カード */
+.calm { margin: 32px 24px 0; padding: 28px 24px; border-radius: 24px; background: var(--soft); }
+.calm h2 { margin: 0 0 10px; font-size: 18px; }
+.calm p { margin: 0; font-size: 14px; line-height: 2; color: var(--sub); }
+
+/* 最後の登録 */
+.final {
+  margin: 24px 24px 0; padding: 32px 22px; border-radius: 24px; background: var(--card);
+  box-shadow: 0 0 0 1px var(--line); text-align: center;
+}
+.final h2 { margin: 0 0 20px; font-size: 22px; line-height: 1.6; }
+.final .signup-note { text-align: center; font-size: 11px; }
+@media (max-width: 400px) { .final { padding: 32px 16px; } }
+
+/* フッター */
+.site-footer { padding: 28px 0 120px; display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 12px; color: var(--faint); }
+
+/* 画面下の固定バー */
+.sticky-bar {
+  position: fixed; z-index: 20; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom));
+  width: calc(100% - 28px); max-width: calc(var(--col) - 28px);
+  height: 64px; padding: 0 8px 0 14px; border-radius: 32px; background: var(--card);
+  box-shadow: 0 6px 24px rgba(26, 26, 31, .16);
+  display: flex; align-items: center; justify-content: space-between;
+  transform: translate(-50%, 140%); transition: transform .35s ease;
+}
+.sticky-bar.is-shown { transform: translate(-50%, 0); }
+.sticky-bar .brand { font-size: 15px; }
+.sticky-btn {
+  height: 48px; padding: 0 22px; border-radius: 24px; background: var(--text); color: #fff;
+  display: flex; align-items: center; font-size: 15px; font-weight: 700; text-decoration: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .sticky-bar { transition: none; }
+}
