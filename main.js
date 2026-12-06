@@ -6,9 +6,9 @@
 const CONFIG = {
   // Googleフォームの送信先。フォームの「事前入力したURL」から作る。
   // 例: 'https://docs.google.com/forms/d/e/1FAIpQLSxxxxxxxx/formResponse'
-  GOOGLE_FORM_ACTION: 'https://docs.google.com/forms/d/e/1FAIpQLSdOhsV2yMGeLOSrpmnHtC-vbR56taHo0GdW4pyap_17EHK7cQ/formResponse',
+  GOOGLE_FORM_ACTION: 'https://docs.google.com/forms/d/e/1FAIpQLSdjY1BfQC_A0omYNWgi763Hf8We1Ym8et_Ne9-dyWzIKFrwZQ/formResponse',
   // メールアドレスの質問の番号。例: 'entry.123456789'
-  ENTRY_EMAIL: 'entry.1681627509',
+  ENTRY_EMAIL: 'entry.455022768',
   // （任意）どこから来たかを記録する質問の番号。例: 'entry.987654321'。使わないなら空のまま。
   ENTRY_SOURCE: '',
   // （任意）Meta（Instagram広告）のピクセルID。数字だけ。使わないなら空のまま。
