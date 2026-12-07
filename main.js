@@ -12,7 +12,7 @@ const CONFIG = {
   // （任意）どこから来たかを記録する質問の番号。例: 'entry.987654321'。使わないなら空のまま。
   ENTRY_SOURCE: '',
   // （任意）Meta（Instagram広告）のピクセルID。数字だけ。使わないなら空のまま。
-  META_PIXEL_ID: '',
+  META_PIXEL_ID: '1482773327313953',
 };
 
 (() => {
