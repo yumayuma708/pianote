@@ -12,7 +12,7 @@ const CONFIG = {
   ENTRY_EMAIL: 'entry.455022768',
   // どこから来たかを記録する質問（「流入元」）の番号。例: 'entry.987654321'。
   // 入れると、スプレッドシートのメアドの横に「x / profile」のように経路が並ぶ。
-  ENTRY_SOURCE: '',
+  ENTRY_SOURCE: 'entry.2079979533',
   // （任意）Meta（Instagram広告）のピクセルID。数字だけ。使わないなら空のまま。
   META_PIXEL_ID: '1482773327313953',
   // PostHog のプロジェクトのキー（phc_ ではじまる文字列）。LPを開いた数を、経路ごとに数える。
