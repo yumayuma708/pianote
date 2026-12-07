@@ -9,7 +9,7 @@
 |---|---|
 | `index.html` | LP本体 |
 | `style.css` | 見た目（アプリと同じ「夜のノクターン」の色） |
-| `main.js` | 登録フォームの送信、画面下の固定バー、Metaピクセル。**設定は先頭の `CONFIG` だけ** |
+| `main.js` | 登録フォームの送信、経路の判定、画面下の固定バー、Metaピクセル・PostHog。**設定は先頭の `CONFIG` だけ** |
 | `privacy.html` | プライバシーポリシー（メールアドレスを集めるので必要） |
 | `assets/screens/` | スマホに映すアプリ画面（タイムラインは緑バッジなし版） |
 | `assets/icon/` | アプリアイコン（T2）。ファビコンとホーム画面用 |
@@ -74,15 +74,46 @@ GitHub Pages は表示するだけで保存ができないので、保存だけ 
 2. 出てきたピクセルID（数字だけ）を `main.js` の `META_PIXEL_ID` に書く。
 3. 登録が成功すると「Lead」イベントが送られるので、広告の最適化目標を「リード」にできる。
 
-### 6. 広告のURLに「どこから来たか」を付ける（任意）
+### 6. 「どこから来たか」を記録する
 
-Instagram広告のリンク先URLの末尾に、次のように付けると、スプレッドシートの「流入元」に記録される。
+LPは、来た人ごとに経路を判定して、ブラウザに「最初に来た経路」を覚えておく。
+（インスタで見て、あとで検索して登録した人も「インスタ」と分かる）
 
-```
-https://yumayuma708.github.io/pianote/?utm_source=instagram&utm_campaign=test1
-```
+判定の順番：URLの目印（utm_*）→ どのサイトから来たか → どのアプリの中のブラウザか（インスタ・LINE・Facebook）→ どれもなければ「direct」。
+X やインスタのアプリ内ブラウザは「どのサイトから来たか」を消すことが多いので、**貼るリンクには必ず目印を付ける**。
 
-広告ごとに `utm_campaign` を変えると、どの広告が登録につながったか比べられる。
+#### 経路ごとのリンク（ここに書いたものを使う）
+
+| 貼る場所 | リンク |
+|---|---|
+| X のプロフィール | `https://yumayuma708.github.io/pianote/?utm_source=x&utm_medium=profile` |
+| X の投稿 | `https://yumayuma708.github.io/pianote/?utm_source=x&utm_medium=post` |
+| インスタのプロフィール | `https://yumayuma708.github.io/pianote/?utm_source=instagram&utm_medium=profile` |
+| インスタのストーリーズのリンク | `https://yumayuma708.github.io/pianote/?utm_source=instagram&utm_medium=story` |
+| インスタ広告（画像ごとに `utm_content` を変える） | `https://yumayuma708.github.io/pianote/?utm_source=instagram&utm_medium=ad&utm_content=feed1` |
+| 友だちに LINE で送る | `https://yumayuma708.github.io/pianote/?utm_source=friend&utm_medium=line` |
+| 自社アプリ（ふよみクイズ） | `https://yumayuma708.github.io/pianote/?utm_source=app&utm_medium=fuyomi` |
+| 自社アプリ（絶対音感マスター） | `https://yumayuma708.github.io/pianote/?utm_source=app&utm_medium=zettai` |
+
+#### 事前登録に経路を残す（Googleフォームに質問を1つ足す）
+
+1. Googleフォーム「ぴあノート_Waiting List」に、記述式の質問「流入元」を足す（必須にはしない）。
+2. 「︙」→「事前入力したURLを取得」で、流入元に `test` と入れてリンクを取得し、`test` の前の `entry.数字` を調べる。
+3. `main.js` の `ENTRY_SOURCE` に入れる。
+
+スプレッドシートのメアドの横に `instagram / ad / feed1` のように入る。
+最初に来た経路と登録したときの経路がちがうときは `instagram / profile（登録時: direct）` のように両方入る。
+
+#### LPを開いた数を数える（PostHog）
+
+1. [PostHog](https://posthog.com) でアカウントとプロジェクトを作る（アプリでも同じものを使う）。
+2. プロジェクトのキー（`phc_` ではじまる）を `main.js` の `POSTHOG_KEY` に入れる。地域を EU にしたら `POSTHOG_HOST` を `https://eu.i.posthog.com` にする。
+3. PostHog に届く出来事：
+   - `$pageview` … LPを開いた（URLの目印も一緒に届く）
+   - `signup_start` … 登録欄に入力しようとした
+   - `signup` … 登録できた（メールアドレスは送らない）
+   - すべてに `first_source`・`first_medium`・`first_content`（最初に来た経路）が付く
+4. PostHog の画面で、`first_source` ごとに「開いた → 入力しようとした → 登録した」のファネルを作ると、経路ごとの登録率が分かる。
 
 ---
 
