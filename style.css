@@ -72,6 +72,9 @@ a { color: inherit; }
 .signup-msg.is-err { color: var(--err); }
 .signup-note { margin: 0; font-size: 12px; line-height: 1.8; color: var(--faint); }
 .signup.is-done .signup-input, .signup.is-done .signup-btn { display: none; }
+/* リリース後の iPhone：メール欄と登録ボタンを隠して、App Store のボタンだけ出す */
+.signup.is-store .signup-input, .signup.is-store button.signup-btn, .signup.is-store .signup-msg { display: none; }
+.store-btn { display: flex; align-items: center; justify-content: center; text-decoration: none; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 

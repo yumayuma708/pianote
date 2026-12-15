@@ -20,6 +20,10 @@ const CONFIG = {
   POSTHOG_KEY: '',
   // PostHog のサーバー。アカウントを作るときに選んだ地域に合わせる（米国 us / 欧州 eu）。
   POSTHOG_HOST: 'https://us.i.posthog.com',
+  // App Store のアプリのページ。例: 'https://apps.apple.com/jp/app/id1234567890'
+  // 入れると「リリース後」の表示になる：iPhone・iPad には「App Storeでダウンロード」ボタン、
+  // それ以外（Android・PC）には「Android版のお知らせ」の登録フォームを出す。空のあいだは事前登録のまま。
+  APP_STORE_URL: '',
 };
 
 (() => {
@@ -81,7 +85,9 @@ const CONFIG = {
   const firstLabel = label(first.source === 'direct' ? null : first);
   const nowLabel = label(now);
   // スプレッドシートの「流入元」に入る文字。最初と登録したときがちがえば、両方書く
-  const sourceText = firstLabel === nowLabel ? firstLabel : `${firstLabel}（登録時: ${nowLabel}）`;
+  const baseSource = firstLabel === nowLabel ? firstLabel : `${firstLabel}（登録時: ${nowLabel}）`;
+  // リリース後にフォームから登録するのは、iPhone 以外（主に Android）の人。スプレッドシートで分かるように印を付ける
+  const sourceText = CONFIG.APP_STORE_URL ? `${baseSource}【Android版待ち】` : baseSource;
 
   /* ---------- Meta ピクセル（広告の成果を測る） ---------- */
   if (CONFIG.META_PIXEL_ID) {
@@ -133,7 +139,52 @@ const CONFIG = {
   };
   const markAllDone = (text) => forms.forEach((f) => { f.classList.add('is-done'); setMsg(f, text, 'ok'); });
 
-  if (localStorage.getItem(DONE_KEY)) markAllDone('事前登録ありがとうございます。リリースしたらメールでお知らせします。');
+  /* ---------- リリース後の表示（CONFIG.APP_STORE_URL を入れたとき） ---------- */
+  const ua = navigator.userAgent;
+  // iPad は「Mac」と名乗ることがあるので、タッチできるかでも見分ける
+  const isIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const released = Boolean(CONFIG.APP_STORE_URL);
+  const showStore = released && isIOS;
+  const DONE_TEXT = released
+    ? '登録ありがとうございます！Android版ができたらメールでお知らせします。'
+    : '事前登録ありがとうございます！リリースしたらメールでお知らせします。';
+  const SUBMIT_TEXT = released ? 'Android版のお知らせを受け取る' : '事前登録する';
+
+  // App Store へ進んだことを記録する（Meta には独自イベント、PostHog には app_store_click）
+  const trackStore = (where) => {
+    if (window.fbq) window.fbq('trackCustom', 'AppStoreClick', { content_name: firstLabel, placement: where });
+    capture('app_store_click', { source: baseSource, placement: where });
+  };
+
+  if (showStore) {
+    document.body.classList.add('is-store');
+    forms.forEach((form, i) => {
+      form.classList.add('is-store');
+      const a = document.createElement('a');
+      a.className = 'signup-btn store-btn';
+      a.href = CONFIG.APP_STORE_URL;
+      a.textContent = 'App Storeでダウンロード';
+      a.addEventListener('click', () => trackStore(i === 0 ? 'top' : 'bottom'));
+      form.querySelector('.signup-btn').after(a);
+      form.querySelector('.signup-note').textContent = '基本の機能は無料です。';
+    });
+    const header = document.querySelector('.header-btn');
+    header.textContent = 'ダウンロード';
+    header.href = CONFIG.APP_STORE_URL;
+    header.addEventListener('click', () => trackStore('header'));
+  } else if (released) {
+    forms.forEach((form) => {
+      form.querySelector('.signup-btn').textContent = SUBMIT_TEXT;
+      const note = form.querySelector('.signup-note');
+      note.innerHTML = 'いまはiPhone版だけです。Android版ができたら、メールでお知らせします。<br>iPhoneの方は<a class="store-link" href="">App Store</a>から。<br><a href="privacy.html">プライバシーポリシー</a>に同意のうえ登録してください。';
+      const link = note.querySelector('.store-link');
+      link.href = CONFIG.APP_STORE_URL;
+      link.addEventListener('click', () => trackStore('note'));
+    });
+    document.querySelector('.header-btn').textContent = 'お知らせ登録';
+  }
+
+  if (localStorage.getItem(DONE_KEY) && !showStore) markAllDone(DONE_TEXT);
 
   forms.forEach((form) => {
     const input = form.querySelector('.signup-input');
@@ -168,12 +219,12 @@ const CONFIG = {
         // 通信自体が失敗したときだけ catch に入る。
         await fetch(CONFIG.GOOGLE_FORM_ACTION, { method: 'POST', mode: 'no-cors', body });
         localStorage.setItem(DONE_KEY, '1');
-        markAllDone('事前登録ありがとうございます！リリースしたらメールでお知らせします。');
+        markAllDone(DONE_TEXT);
         trackSignup();
       } catch (err) {
         setMsg(form, '送信できませんでした。通信状態を確かめて、もう一度お試しください。', 'err');
         btn.disabled = false;
-        btn.textContent = '事前登録する';
+        btn.textContent = SUBMIT_TEXT;
       }
     });
   });
@@ -197,8 +248,16 @@ const CONFIG = {
   window.addEventListener('resize', onScroll, { passive: true });
   window.addEventListener('scroll', onScroll, { passive: true });
 
-  // 固定バーのボタン：最初の登録欄へ移動して、入力欄にカーソルを置く
-  bar.querySelector('a').addEventListener('click', (e) => {
+  // 固定バーのボタン：iPhone でリリース後は App Store へ。それ以外は最初の登録欄へ移動して、入力欄にカーソルを置く
+  const barBtn = bar.querySelector('a');
+  if (showStore) {
+    barBtn.textContent = 'ダウンロード';
+    barBtn.href = CONFIG.APP_STORE_URL;
+    barBtn.addEventListener('click', () => trackStore('sticky'));
+  } else if (released) {
+    barBtn.textContent = 'お知らせを受け取る';
+  }
+  if (!showStore) barBtn.addEventListener('click', (e) => {
     e.preventDefault();
     topForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
     setTimeout(() => topForm.querySelector('.signup-input')?.focus({ preventScroll: true }), 500);

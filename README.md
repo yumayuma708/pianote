@@ -118,6 +118,22 @@ X やインスタのアプリ内ブラウザは「どのサイトから来たか
 
 ---
 
+## アプリがリリースされたらやること
+
+`main.js` の `CONFIG.APP_STORE_URL` に、App Store のアプリのページを入れて公開するだけです。
+例: `APP_STORE_URL: 'https://apps.apple.com/jp/app/id1234567890'`
+
+入れると、見る人のスマホによって表示が変わります。
+
+| 見る人 | 表示 |
+|---|---|
+| iPhone・iPad | メール欄が消えて「App Storeでダウンロード」ボタンになる。ヘッダーと画面下のボタンも「ダウンロード」 |
+| Android・PC | 「Android版のお知らせを受け取る」の登録フォーム。iPhone の人向けに App Store へのリンクも出す |
+
+- Android の人が登録すると、スプレッドシートの「流入元」の最後に【Android版待ち】と付く。
+- App Store へ進んだ数は、Meta に `AppStoreClick`（独自イベント）、PostHog に `app_store_click` として記録する。
+- ページのタイトルや、URL を貼ったときの説明文（`index.html` の `<title>` と `description`）は「事前登録受付中」のままなので、リリース後に書きかえる。
+
 ## 公開のしかた（GitHub Pages）
 
 手順（初回）：
